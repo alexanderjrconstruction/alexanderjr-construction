@@ -20,6 +20,10 @@ window.TRANSLATIONS = {
   "en": "Carpentry",
   "es": "Carpintería"
  },
+ "svc_framing": {
+  "en": "Framing",
+  "es": "Estructuras de Madera (Framing)"
+ },
  "svc_roofing": {
   "en": "Roofing",
   "es": "Techos"
@@ -100,6 +104,10 @@ window.TRANSLATIONS = {
   "en": "Rough framing to finish carpentry — square, level and built right the first time.",
   "es": "Desde estructuras hasta carpintería fina — a escuadra, nivelado y bien hecho desde la primera vez."
  },
+ "svcd_framing": {
+  "en": "Strong, accurate wood framing for additions, new walls, garages, sheds and structural repairs — the solid backbone every project depends on.",
+  "es": "Estructuras de madera fuertes y precisas para ampliaciones, paredes nuevas, garajes, cobertizos y reparaciones estructurales — la base sólida de todo proyecto."
+ },
  "svcd_roofing": {
   "en": "Roof repairs and replacements that protect your home, installed with attention to flashing and ventilation.",
   "es": "Reparación y reemplazo de techos que protegen su hogar, con atención especial a tapajuntas y ventilación."
@@ -151,6 +159,10 @@ window.TRANSLATIONS = {
  "nav_about": {
   "en": "About",
   "es": "Nosotros"
+ },
+ "nav_careers": {
+  "en": "Apply",
+  "es": "Aplicar"
  },
  "nav_contact": {
   "en": "Contact",
@@ -352,6 +364,14 @@ window.TRANSLATIONS = {
   "en": "Get Your Free Estimate",
   "es": "Obtenga Su Presupuesto Gratis"
  },
+ "cb_hire": {
+  "en": "Now Hiring",
+  "es": "Estamos Contratando"
+ },
+ "cb_apply": {
+  "en": "Apply Now →",
+  "es": "Aplique Ahora →"
+ },
  "cb_email": {
   "en": "Email Us",
   "es": "Escríbanos"
@@ -443,6 +463,10 @@ window.TRANSLATIONS = {
  "svcl_carpentry": {
   "en": "<li>Framing & structural repair</li><li>Trim, baseboard & crown</li><li>Built-ins & shelving</li><li>Interior doors</li><li>Stair repair</li><li>Custom woodwork</li>",
   "es": "<li>Estructuras y reparaciones estructurales</li><li>Molduras, zócalos y cornisas</li><li>Muebles empotrados y repisas</li><li>Puertas interiores</li><li>Reparación de escaleras</li><li>Trabajos de madera a medida</li>"
+ },
+ "svcl_framing": {
+  "en": "<li>Room additions</li><li>New interior walls</li><li>Garages & sheds</li><li>Load-bearing wall work</li><li>Subfloor & joist repair</li><li>Porch & deck framing</li>",
+  "es": "<li>Ampliaciones de habitaciones</li><li>Paredes interiores nuevas</li><li>Garajes y cobertizos</li><li>Trabajo en muros de carga</li><li>Reparación de contrapiso y vigas</li><li>Estructura de porches y terrazas</li>"
  },
  "svcl_roofing": {
   "en": "<li>Shingle repair & replacement</li><li>Leak diagnosis</li><li>Storm damage repair</li><li>Flashing & vents</li><li>Fascia & soffit</li><li>Roof inspections</li>",
@@ -792,6 +816,66 @@ window.TRANSLATIONS = {
   "en": "Service Area",
   "es": "Área de Servicio"
  },
+ "title_careers": {
+  "en": "Apply — Now Hiring | Alexander Jr Construction, Fayetteville NC",
+  "es": "Aplicar — Estamos Contratando | Alexander Jr Construction, Fayetteville NC"
+ },
+ "desc_careers": {
+  "en": "Now hiring in Fayetteville, NC. Apply to work with Alexander Jr Construction — send us what you have to offer or call or text 910-670-1816.",
+  "es": "Estamos contratando en Fayetteville, NC. Aplique para trabajar con Alexander Jr Construction — envíenos lo que puede ofrecer o llame o escriba al 910-670-1816."
+ },
+ "crp_eb": {
+  "en": "Alexander Jr Construction",
+  "es": "Alexander Jr Construction"
+ },
+ "crp_h": {
+  "en": "Apply to Join Our Crew",
+  "es": "Aplique Para Unirse a Nuestro Equipo"
+ },
+ "crp_p": {
+  "en": "Want to work with Alexander Jr Construction? Tell us what you have to offer — or just call or text Alexander.",
+  "es": "¿Quiere trabajar con Alexander Jr Construction? Cuéntenos lo que puede ofrecer — o simplemente llame o escriba a Alexander."
+ },
+ "cr_eb": {
+  "en": "Now Hiring",
+  "es": "Estamos Contratando"
+ },
+ "apl_h": {
+  "en": "Apply Now",
+  "es": "Aplique Ahora"
+ },
+ "apl_p": {
+  "en": "Fill this out and it goes straight to Alexander. Fields marked * are required.",
+  "es": "Llene esto y le llegará directamente a Alexander. Los campos con * son obligatorios."
+ },
+ "a_msg": {
+  "en": "What do you have to offer?",
+  "es": "¿Qué puede ofrecer?"
+ },
+ "apl_msg": {
+  "en": "Tell us about your skills, trades, experience, tools, availability — anything you want Alexander to know.",
+  "es": "Cuéntenos sobre sus habilidades, oficios, experiencia, herramientas, disponibilidad — lo que quiera que Alexander sepa."
+ },
+ "a_send": {
+  "en": "Send Application",
+  "es": "Enviar Solicitud"
+ },
+ "ac_h": {
+  "en": "Rather Talk?",
+  "es": "¿Prefiere Hablar?"
+ },
+ "ac_p": {
+  "en": "Call or text Alexander directly.",
+  "es": "Llame o escriba a Alexander directamente."
+ },
+ "ac_call": {
+  "en": "Call Alexander",
+  "es": "Llamar a Alexander"
+ },
+ "ac_text": {
+  "en": "Text Alexander",
+  "es": "Escribir a Alexander"
+ },
  "title_404": {
   "en": "Page Not Found | Alexander Jr Construction",
   "es": "Página No Encontrada | Alexander Jr Construction"
@@ -835,6 +919,10 @@ window.TRANSLATIONS = {
  "js_photos": {
   "en": "photos",
   "es": "fotos"
+ },
+ "js_ok_apply": {
+  "en": "Thank you! Your application was sent. We'll be in touch if it's a good fit.",
+  "es": "¡Gracias! Su solicitud fue enviada. Nos comunicaremos si es una buena opción."
  },
  "js_coming": {
   "en": "Photos coming soon",

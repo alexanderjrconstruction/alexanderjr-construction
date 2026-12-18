@@ -6,7 +6,7 @@
 var CONFIG = {
   // Email that receives estimate requests (free via FormSubmit.co).
   // Leave "" to have the form open a pre-filled TEXT MESSAGE to your phone instead.
-  formEmail: "",
+  formEmail: "alexanderjrconstruction101@gmail.com",
   phone: "+19106701816"
 };
 
@@ -14,7 +14,7 @@ var CONFIG = {
   var TR = window.TRANSLATIONS || {};
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
                 set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-  var lang = store.get("ajc-lang") || ((navigator.language || "").toLowerCase().indexOf("es") === 0 ? "es" : "en");
+  var lang = store.get("ajc-lang") === "es" ? "es" : "en";  // English by default; ES button switches to Spanish
 
   function tr(key) { var e = TR[key]; return e ? (e[lang] || e.en) : ""; }
 
@@ -192,6 +192,39 @@ var CONFIG = {
         if (j && (j.success === true || j.success === "true")) { show("ok", tr("js_ok")); form.reset(); }
         else throw new Error("fail");
       }).catch(function () { show("bad", tr("js_bad")); }).finally(function () { btn.disabled = false; });
+    });
+  }
+
+  /* ---------- Job application form ---------- */
+  var apply = document.getElementById("applyForm");
+  if (apply) {
+    var ast = apply.querySelector(".form-status"), abtn = apply.querySelector('button[type="submit"]');
+    function aErr(el, bad) { el.closest(".field").classList.toggle("invalid", bad); return bad; }
+    apply.addEventListener("input", function (e) { var f = e.target.closest(".field"); if (f) f.classList.remove("invalid"); });
+    function ashow(cls, msg) { ast.className = "form-status " + cls; ast.textContent = msg; }
+    apply.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (apply.elements["_honey"].value) return;
+      var bad = false;
+      apply.querySelectorAll("[required]").forEach(function (el) { if (aErr(el, !el.value.trim())) bad = true; });
+      var ph = apply.querySelector("[data-phone]"); if (aErr(ph, ph.value.replace(/\D/g, "").length < 10)) bad = true;
+      var em = apply.querySelector("[data-email]"); if (aErr(em, em.value.trim() !== "" && !/^\S+@\S+\.\S+$/.test(em.value.trim()))) bad = true;
+      if (bad) { ashow("bad", tr("js_fix")); var f = apply.querySelector(".invalid input, .invalid select, .invalid textarea"); if (f) f.focus(); return; }
+      var g = function (n) { return apply.elements[n].value.trim(); };
+      var d = { Name: g("name"), Phone: g("phone"), Email: g("email"), "What they offer": g("message"), Language: lang === "es" ? "Spanish" : "English" };
+      if (!CONFIG.formEmail) {
+        var body = "JOB APPLICATION\n" + Object.keys(d).filter(function (k) { return d[k]; }).map(function (k) { return k + ": " + d[k]; }).join("\n");
+        ashow("ok", tr("js_sms")); window.location.href = "sms:" + CONFIG.phone + "?&body=" + encodeURIComponent(body); return;
+      }
+      abtn.disabled = true; ashow("ok", tr("js_sending"));
+      d._subject = "New Job Application — " + d.Name;
+      d._template = "table"; d._captcha = "false";
+      fetch("https://formsubmit.co/ajax/" + encodeURIComponent(CONFIG.formEmail), {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(d)
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j && (j.success === true || j.success === "true")) { ashow("ok", tr("js_ok_apply")); apply.reset(); }
+        else throw new Error("fail");
+      }).catch(function () { ashow("bad", tr("js_bad")); }).finally(function () { abtn.disabled = false; });
     });
   }
 
