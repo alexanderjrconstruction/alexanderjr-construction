@@ -180,6 +180,10 @@ window.TRANSLATIONS = {
   "en": "Serving Fayetteville &amp; Cumberland County",
   "es": "Servimos Fayetteville y el Condado de Cumberland"
  },
+ "tb_hire": {
+  "en": "Now Hiring – Apply",
+  "es": "Contratando – Aplique"
+ },
  "tb_call": {
   "en": "Call or Text",
   "es": "Llame o Envíe Texto"
@@ -545,12 +549,12 @@ window.TRANSLATIONS = {
   "es": "Alexander Jr Construction"
  },
  "pp_h": {
-  "en": "Our Work",
-  "es": "Nuestro Trabajo"
+  "en": "Project Gallery",
+  "es": "Galería de Proyectos"
  },
  "pp_p": {
-  "en": "A look at recent projects around Fayetteville and Cumberland County. Tap any project to open the photo gallery.",
-  "es": "Un vistazo a proyectos recientes en Fayetteville y el Condado de Cumberland. Toque un proyecto para ver la galería de fotos."
+  "en": "A look at the kinds of remodeling, repair and exterior projects we take on across Fayetteville and Cumberland County. Tap any project to see more photos.",
+  "es": "Un vistazo a los tipos de remodelaciones, reparaciones y trabajos exteriores que realizamos en Fayetteville y el Condado de Cumberland. Toque un proyecto para ver más fotos."
  },
  "title_about": {
   "en": "About Us | Alexander Jr Construction — Licensed &amp; Insured, Fayetteville NC",

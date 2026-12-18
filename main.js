@@ -99,10 +99,10 @@ var CONFIG = {
         '<span class="count">' + p.photos.length + " " + tr("js_photos") + "</span>" +
         '<span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>' +
         '<span class="info"><span class="cat"></span><h3></h3><span class="loc"></span></span>';
-      var img = b.querySelector("img"); img.src = p.photos[0]; img.alt = title + " — " + p.location;
+      var img = b.querySelector("img"); img.src = p.photos[0]; img.alt = title + (p.location ? " — " + p.location : "");
       b.querySelector(".cat").textContent = catLabel(p.category);
       b.querySelector("h3").textContent = title;
-      b.querySelector(".loc").textContent = p.location;
+      b.querySelector(".loc").textContent = p.location || "";
       b.addEventListener("click", function () { openLB(i, 0); });
       gallery.appendChild(b);
     });
@@ -122,7 +122,7 @@ var CONFIG = {
     var img = document.getElementById("lbImg");
     img.src = p.photos[cur.i]; img.alt = title + " — photo " + (cur.i + 1);
     document.getElementById("lbTitle").textContent = title;
-    document.getElementById("lbMeta").textContent = catLabel(p.category) + " · " + p.location + " · " + (cur.i + 1) + " / " + p.photos.length;
+    document.getElementById("lbMeta").textContent = [catLabel(p.category), p.location, (cur.i + 1) + " / " + p.photos.length].filter(Boolean).join(" · ");
     var th = document.getElementById("lbThumbs"); th.innerHTML = "";
     p.photos.forEach(function (src, k) {
       var t = document.createElement("button"); t.type = "button"; t.className = k === cur.i ? "on" : "";
