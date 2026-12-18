@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alexanderjrconstruction.github.io/alexanderjr-construction/sitemap.xml
